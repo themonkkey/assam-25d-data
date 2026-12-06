@@ -1,0 +1,1 @@
+{"res":10.0,"nx":3945,"ny":5073,"tile":1024,"rows":5,"cols":4,"ov_res":40.0,"scenes":[{"id":"S2B_MSIL2A_20221127T043119_R133_T46RCQ_20221201T051718","date":"2022-11-27","cloud":0.0,"share":1.0}],"missing":0.0,"source":"Sentinel-2 L2A true colour (visual, 10 m), Planetary Computer; clearest Nov-Dec 2022 scenes, least-cloudy first per pixel"}
