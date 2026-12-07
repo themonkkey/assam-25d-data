@@ -1,0 +1,285 @@
+{
+ "method": "Flood vs night lights: correlation and a fitted equation, per native night-light pixel (~460 m). MODEL fitted on MEASURED data.\nPer pixel (settled: >= 50 people, lit before the flood, radar saw >= half the people's cells), per event, days 0..30 after onset:\n  y   drop     % fall in light, month before -> darkest 9-day stretch (src/ntl_safe.py, raw/nightlights/ntl_px_<ev>.npz)\n      out      1 if drop >= 50 %\n      rec      days from the low back to 90 % of normal (pixels with drop >= 25 % that recovered)\n  x   fshare   share of the pixel's people whose 30 m cell was in Sentinel-1 flood water on any pass   (twin/<date>.u8.gz, MEASURED)\n      depth    people-weighted max water depth over those cells, m (FwDET depth on the radar water, MODEL)\n      lbase    log10 of the pre-flood light (bright towns vs dim villages)\n      lpop     log10 people in the pixel\nDistrict fixed effects: every variable is demeaned within its district, which removes district-wide monsoon dimming (haze / thin\ncloud / data gaps) and leaves what flood water adds on top. The equation is reported with the pooled mean added back.",
+ "events": {
+  "2022b": {
+   "pixels": 55034,
+   "districts": 33,
+   "flooded_pixels": 7743,
+   "corr": {
+    "fshare": {
+     "pearson": 0.027,
+     "spearman": 0.059,
+     "within_district": 0.084
+    },
+    "depth": {
+     "pearson": 0.0,
+     "spearman": 0.046,
+     "within_district": 0.032
+    },
+    "lbase": {
+     "pearson": -0.395,
+     "spearman": -0.373,
+     "within_district": -0.433
+    },
+    "lpop": {
+     "pearson": -0.325,
+     "spearman": -0.344,
+     "within_district": -0.318
+    }
+   },
+   "by_fshare": [
+    {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 37425,
+     "drop_med": 62.6,
+     "drop_within": -1.7,
+     "outage_pct": 63.7,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.02,
+     "hi": 0.1,
+     "n": 6259,
+     "drop_med": 65.0,
+     "drop_within": 2.2,
+     "outage_pct": 66.9,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 3607,
+     "drop_med": 63.6,
+     "drop_within": 2.9,
+     "outage_pct": 66.3,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 3801,
+     "drop_med": 63.8,
+     "drop_within": 4.3,
+     "outage_pct": 67.2,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 1933,
+     "drop_med": 63.6,
+     "drop_within": 5.6,
+     "outage_pct": 67.1,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.6,
+     "hi": 1,
+     "n": 2009,
+     "drop_med": 61.5,
+     "drop_within": 6.6,
+     "outage_pct": 65.9,
+     "rec_med": 10.0
+    }
+   ],
+   "equation": {
+    "y": "drop %",
+    "intercept": 111.85,
+    "r2_within": 0.205,
+    "coef": {
+     "fshare": {
+      "b": 5.759,
+      "ci95": [
+       0.938,
+       10.213
+      ]
+     },
+     "depth": {
+      "b": 1.911,
+      "ci95": [
+       -0.89,
+       4.096
+      ]
+     },
+     "lbase": {
+      "b": -45.834,
+      "ci95": [
+       -58.473,
+       -37.514
+      ]
+     },
+     "lpop": {
+      "b": -19.102,
+      "ci95": [
+       -29.737,
+       -10.594
+      ]
+     }
+    },
+    "text": "drop% = 111.8 + 5.8*fshare + 1.9*depth_m + -45.8*log10(light) + -19.1*log10(people) + district effect"
+   },
+   "outage_lpm": {
+    "r2_within": 0.161,
+    "coef": {
+     "fshare": 0.1006,
+     "depth": 0.0174,
+     "lbase": -0.595,
+     "lpop": -0.2762
+    },
+    "text": "P(lights fall >= 50%) rises 10.1 pts per 100% of people flooded, 1.7 pts per m of depth (linear probability, district effects)"
+   },
+   "recovery": {
+    "n": 22308,
+    "r2_within": 0.023,
+    "coef": {
+     "fshare": 0.038,
+     "depth": -0.08,
+     "lbase": -3.053,
+     "lpop": -2.496
+    },
+    "text": "days to recover change by +0.0 per 100% of people flooded, -0.1 per m of depth"
+   }
+  },
+  "2022a": {
+   "pixels": 55042,
+   "districts": 35,
+   "flooded_pixels": 2116,
+   "corr": {
+    "fshare": {
+     "pearson": -0.038,
+     "spearman": 0.064,
+     "within_district": -0.032
+    },
+    "depth": {
+     "pearson": -0.018,
+     "spearman": 0.085,
+     "within_district": -0.016
+    },
+    "lbase": {
+     "pearson": 0.122,
+     "spearman": 0.056,
+     "within_district": 0.231
+    },
+    "lpop": {
+     "pearson": 0.127,
+     "spearman": 0.126,
+     "within_district": 0.06
+    }
+   },
+   "by_fshare": [
+    {
+     "lo": 0,
+     "hi": 0.02,
+     "n": 48549,
+     "drop_med": 26.1,
+     "drop_within": 0.3,
+     "outage_pct": 12.5,
+     "rec_med": 10.0
+    },
+    {
+     "lo": 0.02,
+     "hi": 0.1,
+     "n": 3132,
+     "drop_med": 23.1,
+     "drop_within": -1.7,
+     "outage_pct": 9.4,
+     "rec_med": 9.0
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 1245,
+     "drop_med": 21.4,
+     "drop_within": -2.2,
+     "outage_pct": 8.5,
+     "rec_med": 9.0
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 1091,
+     "drop_med": 21.4,
+     "drop_within": -2.9,
+     "outage_pct": 7.7,
+     "rec_med": 9.0
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 474,
+     "drop_med": 22.0,
+     "drop_within": -3.4,
+     "outage_pct": 8.9,
+     "rec_med": 9.0
+    },
+    {
+     "lo": 0.6,
+     "hi": 1,
+     "n": 551,
+     "drop_med": 20.4,
+     "drop_within": -2.0,
+     "outage_pct": 11.6,
+     "rec_med": 9.0
+    }
+   ],
+   "equation": {
+    "y": "drop %",
+    "intercept": 34.19,
+    "r2_within": 0.057,
+    "coef": {
+     "fshare": {
+      "b": -5.497,
+      "ci95": [
+       -12.902,
+       -1.242
+      ]
+     },
+     "depth": {
+      "b": -0.593,
+      "ci95": [
+       -2.304,
+       0.802
+      ]
+     },
+     "lbase": {
+      "b": 21.105,
+      "ci95": [
+       12.7,
+       27.28
+      ]
+     },
+     "lpop": {
+      "b": -5.832,
+      "ci95": [
+       -8.702,
+       -2.157
+      ]
+     }
+    },
+    "text": "drop% = 34.2 + -5.5*fshare + -0.6*depth_m + 21.1*log10(light) + -5.8*log10(people) + district effect"
+   },
+   "outage_lpm": {
+    "r2_within": 0.035,
+    "coef": {
+     "fshare": -0.0128,
+     "depth": 0.0043,
+     "lbase": 0.2697,
+     "lpop": -0.0959
+    },
+    "text": "P(lights fall >= 50%) rises -1.3 pts per 100% of people flooded, 0.4 pts per m of depth (linear probability, district effects)"
+   },
+   "recovery": {
+    "n": 24419,
+    "r2_within": 0.02,
+    "coef": {
+     "fshare": -3.978,
+     "depth": -1.467,
+     "lbase": 5.028,
+     "lpop": 0.925
+    },
+    "text": "days to recover change by -4.0 per 100% of people flooded, -1.5 per m of depth"
+   }
+  }
+ }
+}
